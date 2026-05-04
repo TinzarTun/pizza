@@ -2,4 +2,5 @@
 <form action="{{ route('logout') }}" method="post">
     @csrf
     <button type="submit">Logout</button>
+    <a href="{{ route('categories') }}">Categories</a>
 </form>

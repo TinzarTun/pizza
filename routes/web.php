@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -37,6 +38,11 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
+
+    // Categories
+    Route::group(['prefix'=> 'categories'], function () {
+        Route::get('/create', [CategoryController::class, 'getcategories'])->name('categories');
+    });
 
 });
 
