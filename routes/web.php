@@ -48,6 +48,6 @@ Route::middleware([
 
 // Login/Register pages
 Route::group(['prefix'=> 'page'], function () {
-    Route::get('/register', [AuthController::class, 'getregister'])->name('page.register');
-    Route::get('/login', [AuthController::class, 'getlogin'])->name('page.login');
+    Route::get('/register', [AuthController::class, 'getRegister'])->name('page.register');
+    Route::get('/login', [AuthController::class, 'getLogin'])->name('page.login');
 });
