@@ -41,7 +41,8 @@ Route::middleware([
 
     // Categories
     Route::group(['prefix'=> 'categories'], function () {
-        Route::get('/create', [CategoryController::class, 'getcategories'])->name('categories');
+        Route::get('/create', [CategoryController::class, 'getcategories'])->name('categories.create');
+        Route::post('/create', [CategoryController::class, 'postcategories'])->name('categories.store');
     });
 
 });
