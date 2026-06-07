@@ -11,10 +11,10 @@
                 </a>
             </div>
             <div class="nav-menu md:flex gap-8">
-                <a href="menu.html" class="text-gray-700 hover:pizza-red">Menu</a>
-                <a href="#offers" class="text-gray-700 hover:pizza-red">Offers</a>
-                <a href="#services" class="text-gray-700 hover:pizza-red">Services</a>
-                <a href="contact.html" class="text-gray-700 hover:pizza-red">Contact</a>
+                <a href="#" class="text-gray-700 hover:pizza-red">Menu</a>
+                <a href="#" class="text-gray-700 hover:pizza-red">Offers</a>
+                <a href="#" class="text-gray-700 hover:pizza-red">Services</a>
+                <a href="#" class="text-gray-700 hover:pizza-red">Contact</a>
             </div>
             <div class="hidden md:flex gap-4 items-center">
                 <a href="{{ route('page.login') }}" class="text-gray-700 hover:pizza-red font-medium">Login</a>
