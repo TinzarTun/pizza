@@ -45,6 +45,8 @@ Route::middleware([
         Route::post('/create', [CategoryController::class, 'postCreate'])->name('categories.store');
         Route::get('/list', [CategoryController::class,'getList'])->name('categories.list');
         Route::get('/delete/{id}', [CategoryController::class, 'getDelete'])->name('categories.delete');
+        Route::get('/edit/{id}', [CategoryController::class, 'getEdit'])->name('categories.edit');
+        Route::post('/edit/{id}', [CategoryController::class, 'postEdit'])->name('categories.update');
     });
 
 });
