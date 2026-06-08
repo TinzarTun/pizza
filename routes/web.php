@@ -41,9 +41,10 @@ Route::middleware([
 
     // Categories
     Route::group(['prefix'=> 'categories'], function () {
-        Route::get('/create', [CategoryController::class, 'getcategories'])->name('categories.create');
-        Route::post('/create', [CategoryController::class, 'postcategories'])->name('categories.store');
+        Route::get('/create', [CategoryController::class, 'getCreate'])->name('categories.create');
+        Route::post('/create', [CategoryController::class, 'postCreate'])->name('categories.store');
         Route::get('/list', [CategoryController::class,'getList'])->name('categories.list');
+        Route::get('/delete/{id}', [CategoryController::class, 'getDelete'])->name('categories.delete');
     });
 
 });

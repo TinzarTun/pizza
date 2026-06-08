@@ -6,8 +6,8 @@ namespace App\Http\Controllers;
 
 class CategoryController extends Controller
 {
-    // get categories
-    public function getcategories()
+    // get create
+    public function getCreate()
     {
         return view('admin.category.create');
     }
