@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-// use Illuminate\Http\Request;
+use App\Models\Category;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -10,5 +11,19 @@ class CategoryController extends Controller
     public function getCreate()
     {
         return view('admin.category.create');
+    }
+
+    // post create
+    public function postCreate(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255|unique:categories,name',
+        ]);
+
+        Category::create($validated);
+
+        return redirect()
+            ->route('categories.create')
+            ->with('success', 'Category created successfully.');
     }
 }
