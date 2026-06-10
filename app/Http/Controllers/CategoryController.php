@@ -26,4 +26,11 @@ class CategoryController extends Controller
             ->route('categories.create')
             ->with('success', 'Category created successfully.');
     }
+
+    // get List
+    public function getList()
+    {
+        $categories = Category::all();
+        return view('admin.category.list', compact('categories'));
+    }
 }
