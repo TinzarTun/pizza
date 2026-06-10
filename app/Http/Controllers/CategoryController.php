@@ -28,9 +28,21 @@ class CategoryController extends Controller
     }
 
     // get List
-    public function getList()
+    public function getList(Request $request)
     {
-        $categories = Category::all();
+        $query = Category::query();
+
+        // Search by name
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where('name', 'like', "%{$search}%")
+                  ->orWhere('category_id', $search);
+        }
+
+        $categories = $query->paginate(5)
+                            ->appends($request->all());
+                            
         return view('admin.category.list', compact('categories'));
     }
 }

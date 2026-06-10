@@ -15,7 +15,7 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Register Category</h1>
             <p class="text-gray-500 text-sm mt-1">Create a new category for your pizza menu items</p>
         </div>
-        <a href="{{ route('categories.list') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-all font-medium text-sm">
+        <a href="{{ route('categories.list') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-all font-medium text-sm shadow-sm">
             <i class="fas fa-arrow-left"></i> Back
         </a>
     </div>
@@ -24,10 +24,10 @@
     <div class="max-w-3xl mx-auto">
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
             <!-- Form Header -->
-            <div class="bg-gradient-to-r from-red-50 to-orange-50 px-6 sm:px-8 py-5 border-b border-gray-200">
+            <div class="bg-gradient-to-r from-green-50 to-emerald-50 px-6 sm:px-8 py-5 border-b border-gray-200">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-plus-circle text-red-600 text-xl"></i>
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-plus-circle text-green-600 text-xl"></i>
                     </div>
                     <div>
                         <h3 class="text-xl font-bold text-gray-900">Category Information</h3>
@@ -43,7 +43,6 @@
                 <!-- Category Name -->
                 <div class="space-y-2">
                     <label for="categoryName" class="inline-flex items-center gap-2 text-sm font-semibold text-gray-700">
-                        <i class="fas fa-tag text-red-500 text-sm"></i>
                         Category Name <span class="text-red-600">*</span>
                     </label>
                     <div class="relative">
@@ -63,7 +62,7 @@
 
                 <!-- Form Actions -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-gray-200">
-                    <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2">
+                    <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2">
                         <i class="fas fa-save"></i> Register Category
                     </button>
                     <button type="reset" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all inline-flex items-center justify-center gap-2">
