@@ -32,17 +32,19 @@ class CategoryController extends Controller
     {
         $query = Category::query();
 
-        // Search by name
+        // Search by name or ID
         if ($request->filled('search')) {
             $search = $request->search;
 
-            $query->where('name', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
                   ->orWhere('category_id', $search);
+            });
         }
 
         $categories = $query->paginate(5)
                             ->appends($request->all());
-                            
+
         return view('admin.category.list', compact('categories'));
     }
 }

@@ -32,7 +32,7 @@
                        class="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-all font-medium">
+                <button type="submit" class="px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-all font-medium">
                     <i class="fas fa-search"></i> Search
                 </button>
                 @if(request('search'))
@@ -52,7 +52,6 @@
                     <tr>
                         <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">ID</th>
                         <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Category Name</th>
-                        <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Slug</th>
                         <th class="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Created At</th>
                         <th class="px-4 sm:px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -63,13 +62,9 @@
                         <td class="px-4 sm:px-6 py-3 text-sm text-gray-500">#{{ $category->category_id }}</td>
                         <td class="px-4 sm:px-6 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 bg-gradient-to-br from-red-100 to-orange-100 rounded-lg flex items-center justify-center">
-                                    <i class="fas fa-tag text-red-500 text-sm"></i>
-                                </div>
                                 <span class="font-semibold text-gray-900">{{ $category->name }}</span>
                             </div>
                         </td>
-                        <td class="px-4 sm:px-6 py-3 text-sm text-gray-500">{{ Str::slug($category->name) }}</td>
                         <td class="px-4 sm:px-6 py-3 text-sm text-gray-500">
                             {{ $category->created_at ? $category->created_at->format('M d, Y') : 'N/A' }}
                             @if($category->created_at)
