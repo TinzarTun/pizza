@@ -23,7 +23,7 @@ class CategoryController extends Controller
         Category::create($validated);
 
         return redirect()
-            ->route('categories.create')
+            ->route('categories.list')
             ->with('success', 'Category created successfully.');
     }
 
@@ -46,5 +46,14 @@ class CategoryController extends Controller
                             ->appends($request->all());
 
         return view('admin.category.list', compact('categories'));
+    }
+
+    // get delete
+    public function getDelete($id)
+    {
+        $category = Category::findOrFail($id);
+        $category->delete();
+
+        return redirect()->route('category.list')->with('success', 'Category deleted successfully!');
     }
 }

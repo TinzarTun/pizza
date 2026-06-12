@@ -79,19 +79,13 @@
                                     <i class="fas fa-edit"></i>
                                     <span class="hidden sm:inline text-xs">Edit</span>
                                 </a>
-                                <form action="{{ route('categories.delete', $category->category_id) }}"
-                                      method="POST"
-                                      class="inline-block"
-                                      onsubmit="return confirm('Are you sure you want to delete this category? This action cannot be undone.');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all inline-flex items-center gap-1"
-                                            title="Delete">
-                                        <i class="fas fa-trash-alt"></i>
-                                        <span class="hidden sm:inline text-xs">Delete</span>
-                                    </button>
-                                </form>
+                                <a href="{{ route('categories.delete', $category->category_id) }}"
+                                   onclick="return confirm('Are you sure you want to delete this category? This action cannot be undone.');"
+                                   class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all inline-flex items-center gap-1"
+                                   title="Delete">
+                                    <i class="fas fa-trash-alt"></i>
+                                    <span class="hidden sm:inline text-xs">Delete</span>
+                                </a>
                             </div>
                         </td>
                     </tr>
