@@ -56,4 +56,11 @@ class CategoryController extends Controller
 
         return redirect()->route('categories.list')->with('success', 'Category deleted successfully!');
     }
+
+    // get edit
+    public function getEdit($id)
+    {
+        $category = Category::where('category_id', $id)->firstOrFail();
+        return view('admin.category.edit', compact('category'));
+    }
 }

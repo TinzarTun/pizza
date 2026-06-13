@@ -50,7 +50,7 @@
                             <i class="fas fa-pizza-slice text-gray-400"></i>
                         </div>
                         <input type="text" id="categoryName" name="name" value="{{ old('name') }}"
-                               class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-400 focus:ring-2 focus:ring-red-200 transition-all outline-none @error('name') border-red-500 bg-red-50 @enderror"
+                               class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:ring-2 focus:ring-green-200 transition-all outline-none @error('name') border-red-500 bg-red-50 @enderror"
                                placeholder="e.g., Pizzas, Pastas, Sides, Desserts, Beverages"
                                autocomplete="off"
                                required>
