@@ -52,9 +52,8 @@ class CategoryController extends Controller
     // get delete
     public function getDelete($id)
     {
-        $category = Category::findOrFail($id);
-        $category->delete();
+        $category = Category::where('category_id', $id)->delete();
 
-        return redirect()->route('category.list')->with('success', 'Category deleted successfully!');
+        return redirect()->route('categories.list')->with('success', 'Category deleted successfully!');
     }
 }

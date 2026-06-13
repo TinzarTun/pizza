@@ -44,6 +44,26 @@
         </form>
     </div>
 
+    @if(session('success'))
+    <div class="mb-6 flex items-center justify-between gap-4 rounded-xl border border-green-200 bg-green-100 px-5 py-4 text-green-800 shadow-sm">
+
+        <div class="flex items-center gap-3">
+            <i class="fas fa-circle-check text-green-600"></i>
+
+            <span class="font-medium">
+                {{ session('success') }}
+            </span>
+        </div>
+
+        <button type="button"
+            onclick="this.closest('div').remove()"
+            class="text-green-700 hover:text-green-900">
+            <i class="fas fa-times"></i>
+        </button>
+
+    </div>
+    @endif
+
     <!-- Categories Table -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <div class="overflow-x-auto">
@@ -80,7 +100,7 @@
                                     <span class="hidden sm:inline text-xs">Edit</span>
                                 </a>
                                 <a href="{{ route('categories.delete', $category->category_id) }}"
-                                   onclick="return confirm('Are you sure you want to delete this category? This action cannot be undone.');"
+                                   onclick="return confirm('Are you sure you want to delete {{ $category->name }}? This action cannot be undone.');"
                                    class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all inline-flex items-center gap-1"
                                    title="Delete">
                                     <i class="fas fa-trash-alt"></i>
