@@ -195,5 +195,10 @@
         </div>
         @endif
     </div>
+
+    <!-- Footer -->
+    <div class="text-center text-xs text-gray-400 mt-6">
+        <i class="far fa-copyright"></i> 2026 Pizzaro Admin — Real-time insights
+    </div>
 </main>
 @endsection
