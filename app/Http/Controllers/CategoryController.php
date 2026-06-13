@@ -38,11 +38,12 @@ class CategoryController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('category_id', $search);
+                  ->orWhere('category_id', 'like', "%{$search}%");
             });
         }
 
-        $categories = $query->paginate(5)
+        $categories = $query->orderBy('updated_at', 'desc')
+                            ->paginate(5)
                             ->appends($request->all());
 
         return view('admin.category.list', compact('categories'));

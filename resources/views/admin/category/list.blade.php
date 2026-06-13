@@ -28,7 +28,7 @@
                 <input type="text"
                        name="search"
                        value="{{ request('search') }}"
-                       placeholder="Search by name or ID..."
+                       placeholder="Search category by name or ID..."
                        class="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none">
             </div>
             <div class="flex gap-2">
@@ -116,9 +116,63 @@
                 <div class="text-sm text-gray-500">
                     Showing {{ $categories->firstItem() }} to {{ $categories->lastItem() }} of {{ $categories->total() }} categories
                 </div>
-                <div>
-                    {{ $categories->links() }}
-                </div>
+                @if ($categories->hasPages())
+                <nav class="flex items-center justify-center">
+                    <ul class="inline-flex items-center gap-1">
+
+                        {{-- Previous Page --}}
+                        @if ($categories->onFirstPage())
+                            <li>
+                                <span class="px-3 py-2 text-gray-400 bg-white border rounded-lg cursor-not-allowed">
+                                    <i class="fas fa-chevron-left"></i>
+                                </span>
+                            </li>
+                        @else
+                            <li>
+                                <a href="{{ $categories->previousPageUrl() }}"
+                                   class="px-3 py-2 text-gray-700 bg-white border rounded-lg hover:bg-black hover:text-white hover:border-black transition">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                        @endif
+
+                        {{-- Page Numbers --}}
+                        @foreach ($categories->getUrlRange(1, $categories->lastPage()) as $page => $url)
+                            @if ($page == $categories->currentPage())
+                                <li>
+                                    <span class="px-4 py-2 bg-black text-white rounded-lg font-semibold">
+                                        {{ $page }}
+                                    </span>
+                                </li>
+                            @else
+                                <li>
+                                    <a href="{{ $url }}"
+                                       class="px-4 py-2 bg-white border text-gray-700 rounded-lg hover:bg-black hover:text-white hover:border-black transition">
+                                        {{ $page }}
+                                    </a>
+                                </li>
+                            @endif
+                        @endforeach
+
+                        {{-- Next Page --}}
+                        @if ($categories->hasMorePages())
+                            <li>
+                                <a href="{{ $categories->nextPageUrl() }}"
+                                   class="px-3 py-2 text-gray-700 bg-white border rounded-lg hover:bg-black hover:text-white hover:border-black transition">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        @else
+                            <li>
+                                <span class="px-3 py-2 text-gray-400 bg-white border rounded-lg cursor-not-allowed">
+                                    <i class="fas fa-chevron-right"></i>
+                                </span>
+                            </li>
+                        @endif
+
+                    </ul>
+                </nav>
+                @endif
             </div>
         </div>
         @endif
