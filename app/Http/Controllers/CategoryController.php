@@ -24,7 +24,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('categories.list')
-            ->with('success', 'Category created successfully.');
+            ->with('success', 'Category created successfully!');
     }
 
     // get List
@@ -62,5 +62,19 @@ class CategoryController extends Controller
     {
         $category = Category::where('category_id', $id)->firstOrFail();
         return view('admin.category.edit', compact('category'));
+    }
+
+    // post edit
+    public function postEdit(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255|unique:categories,name,' . $id . ',category_id',
+        ]);
+
+        $category = Category::where('category_id', $id)->update($validated);
+
+        return redirect()
+            ->route('categories.list')
+            ->with('success', 'Category updated successfully!');
     }
 }
